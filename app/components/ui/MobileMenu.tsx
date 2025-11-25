@@ -35,7 +35,7 @@ export const MobileMenu = ({ isOpen, onClose }: Props) => {
             <NavLink href="#contact">Contact</NavLink>
 
             <button className="mt-10 w-full rounded-full border border-white text-white py-3 flex items-center justify-center gap-2 hover:bg-white hover:text-black transition">
-              ✨ Get for Free
+              ✨ Hire me now !!!
             </button>
           </nav>
         </motion.div>
