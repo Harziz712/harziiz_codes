@@ -1,56 +1,51 @@
-import { motion } from 'framer-motion'
-import React from 'react'
-import {  StylishBadge } from './ui/Badge'
-import { Card } from './ui/Card'
-import ServicePricing from './ui/ServicePricing'
+"use client";
 
-const LetsConnect = () => {
+import Image from "next/image";
+import SectionHeader from "./ui/SectionHeader";
+import ServicePricing from "./ui/ServicePricing";
+import CtaButtons from "./ui/CtaButtons";
+import SpotlightCard from "./motion/SpotlightCard";
+import { Reveal } from "./motion/Reveal";
+import { StylishBadge } from "./ui/Badge";
 
-  return (
-   <section  id='contact' className="bg-black text-white px-4 py-16 md:px-8 lg:px-20 border-b-2 pb-24 grid grid-cols-1 md:grid-cols-2 gap-12 border-b-neutral-600">
-      <div className="text-center mb-12 h-fit row-span-1 ">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}    
-          transition={{ duration: 0.6 }}
-          className='space-y-6'
-        >
-              <div className={`flex items-left justify-left col-span-1 my-5 object-cover `}>
-       <StylishBadge className='border border-gray-700 '>Let's Connect</StylishBadge>
-       </div>
-       <div className='flex justify-between  items-center'>
-       <div className='items-left justify-end text-left'>
-              <h2 className="text-4xl md:text-5xl font-bold flex items-center ">
-            <span className="text-white mr-2">Let's Grow</span>
-            <span className="text-gray-400">Together</span>
-          </h2>
-          </div>
-        </div>
-<ServicePricing/>
+const LetsConnect = () => (
+  <section id="contact" className="bg-black text-white px-4 py-20 md:px-8 lg:px-20 border-b border-b-neutral-800">
+    <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <SectionHeader
+          align="left"
+          badge="Let's Connect"
+          title="Let's Grow"
+          muted="Together"
+          subtitle="Have a project in mind? Message me on WhatsApp and let's talk about it, I usually reply the same day."
+        />
+        <Reveal delay={0.1}>
+          <ServicePricing />
+        </Reveal>
+        <Reveal delay={0.2} className="mt-8">
+          <CtaButtons />
+        </Reveal>
+      </div>
 
-         <div className="grid md:grid-cols-2 grid-cols-1 md:w-5/6 col-span-1  gap-4">
-            <a   href='https://harziiz-me.vercel.app/projects' target="_blank" rel="noopener noreferrer"
-        title="View Project" className="px-4 py-3 sm:text-xs md:text-md lg:text-lg rounded-full bg-white text-black font-medium hover:bg-neutral-200 transition">
-              See All Projects
-            </a>
-            <a href="https://wa.me/2348146447551"
-          target="_blank"
-          rel="noopener noreferrer" className="px-4 py-3 sm:text-xs md:text-md lg:text-lg rounded-full bg-neutral-800 text-white font-medium hover:bg-neutral-700 transition">
-              Contact Now
-            </a>
-          </div>
-        </motion.div>
-      </div>  
-
-          <Card className="row-span-1 p-3" delay={0.7}>
-            <img
-              src="/zeez.png"
-              alt="Creative Agency Template"
-              className="w-full h-full object-cover rounded-2xl opacity-60 "
+      <Reveal delay={0.15}>
+        <SpotlightCard className="group rounded-3xl border border-neutral-800 bg-neutral-900 p-3">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+            <Image
+              src="/zeez.webp"
+              alt="Preview of a portfolio site built by Harziiz"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover opacity-70 transition-transform duration-[1.2s] ease-out group-hover:scale-105"
             />
-          </Card>
-          </section>
-  )
-}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+            <div className="absolute bottom-5 left-5">
+              <StylishBadge>Available for new projects</StylishBadge>
+            </div>
+          </div>
+        </SpotlightCard>
+      </Reveal>
+    </div>
+  </section>
+);
 
-export default LetsConnect
+export default LetsConnect;

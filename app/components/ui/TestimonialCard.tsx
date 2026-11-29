@@ -1,35 +1,28 @@
-import { motion } from 'framer-motion';
+"use client";
 
-export const testimonials = [
-  {
-    text: '" Working with him was a game changer! "',
-    author: '- dd3vahmad',
-  },
-  {
-    text: '" We Increased our conversions by 200%"',
-    author: '- Zeezdevps',
-  },
-];
+import { motion } from "framer-motion";
 
-import type { AnimationControls, TargetAndTransition, VariantLabels } from 'framer-motion';
-
+/** Small floating quote card used in the hero. */
 export const TestimonialCard = ({
   text,
   author,
-  className,
-  animate,
+  className = "",
+  floatOffset = -10,
 }: {
   text: string;
   author: string;
   className?: string;
-  animate?: boolean | AnimationControls | TargetAndTransition | VariantLabels;
+  floatOffset?: number;
 }) => (
-  <motion.div
-    animate={animate}
-    transition={{ duration: 3, repeat: Infinity }}
-    className={`bg-gradient-to-br from-neutral-800 to-neutral-900 text-white p-6 rounded-xl shadow-lg w-[200px] h-[140px] text-sm flex flex-col border-2 border-gray-500 justify-center items-center text-center ${className}`}
-  >
-    <p>{text}</p>
-    <p className="text-right mt-4 text-neutral-400">{author}</p>
-  </motion.div>
+  <div className={className}>
+    <motion.figure
+      animate={{ y: [0, floatOffset, 0] }}
+      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      whileHover={{ scale: 1.05, rotate: 0 }}
+      className="bg-gradient-to-br from-neutral-800/90 to-neutral-900/90 backdrop-blur-md text-white p-5 rounded-2xl shadow-2xl shadow-black/50 w-[220px] text-sm flex flex-col border border-neutral-600 justify-center text-center will-change-transform"
+    >
+      <blockquote>{text}</blockquote>
+      <figcaption className="text-right mt-3 text-neutral-400 text-xs">{author}</figcaption>
+    </motion.figure>
+  </div>
 );

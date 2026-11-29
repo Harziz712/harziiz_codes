@@ -1,54 +1,45 @@
-'use client';
+import Image from "next/image";
+import { Star } from "lucide-react";
+import type { Testimonial } from "@/lib/data";
 
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import { Star } from 'lucide-react';
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
-interface TestimonialCardProps {
-  name: string;
-  company: string;
-  message: string;
-  imageUrl: string;
-  rating: number;
-}
-
-export default function TestimonialCard({
-  name,
-  company,
-  message,
-  imageUrl,
-  rating,
-  
-}: TestimonialCardProps) {
+export default function TestimonialCard({ name, company, message, avatar, rating }: Testimonial) {
   return (
-    <motion.div
-      className="bg-[#111] border border-zinc-800 text-white rounded-2xl p-6 w-full max-w-xl  shadow-lg"
-
-    >
+    <figure className="bg-neutral-950 border border-neutral-800 hover:border-neutral-600 transition-colors text-white rounded-2xl p-6 w-full shadow-lg">
       <div className="flex items-center gap-4">
-        <img
-          src={imageUrl}
-          alt={name}
-          width={60}
-          height={60}
-          className="rounded-md object-cover"
-        />
-        <div>
-          <h3 className="text-lg font-semibold">{name}</h3>
-          <p className="text-sm text-gray-400">{company}</p>
-        </div>
+        {avatar ? (
+          <Image src={avatar} alt={name} width={52} height={52} className="rounded-xl object-cover" />
+        ) : (
+          <div
+            aria-hidden
+            className="h-[52px] w-[52px] shrink-0 rounded-xl bg-gradient-to-br from-neutral-700 to-neutral-900 border border-neutral-700 flex items-center justify-center font-semibold text-neutral-200"
+          >
+            {initials(name)}
+          </div>
+        )}
+        <figcaption>
+          <p className="text-lg font-semibold">{name}</p>
+          <p className="text-sm text-neutral-400">{company}</p>
+        </figcaption>
       </div>
 
-      <div className="my-4 border-t border-zinc-700" />
+      <div className="my-4 border-t border-neutral-800" />
 
-      <div className="flex items-center gap-1 text-yellow-400 text-sm mb-2">
-        <span>{rating.toFixed(1)}</span>
+      <div className="flex items-center gap-1 text-yellow-400 text-sm mb-3" aria-label={`Rated ${rating} out of 5`}>
+        <span className="mr-1">{rating.toFixed(1)}</span>
         {Array.from({ length: 5 }).map((_, i) => (
-          <Star key={i} size={14} fill="currentColor" stroke="none" />
+          <Star key={i} size={14} fill="currentColor" stroke="none" className={i < Math.round(rating) ? "" : "opacity-30"} />
         ))}
       </div>
 
-      <p className="text-sm text-gray-300 text-left">{message}</p>
-    </motion.div>
+      <blockquote className="text-sm text-neutral-300 leading-relaxed">“{message}”</blockquote>
+    </figure>
   );
 }

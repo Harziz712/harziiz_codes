@@ -1,5 +1,3 @@
-"use client"
-
 import DesignServices from "./components/DesignServices";
 import Hero from "./components/Hero";
 import HowItWorks from "./components/HowItWorks";
@@ -12,23 +10,23 @@ import Faq from "./components/Faq";
 import LetsConnect from "./components/LetsConnect";
 import Footer from "./components/Footer";
 
+// Server component: each section opts into client-side JS only where it needs it.
 export default function Home() {
   return (
     <>
-   <Navbar/>
-     <main className="relative">
+      <Navbar />
+      <main className="relative">
         <Hero />
-        <ProfileCard/>
-        <HowItWorks/>
-        <DesignServices/>
-        <MyProjects/>
+        <ProfileCard />
+        <HowItWorks />
+        <DesignServices />
+        <MyProjects />
         <WhyChooseMe />
-        <HappyClients/>
-        <Faq/>
-        <LetsConnect/>
-        <Footer/>
-        {/* Other sections go here */}
+        <HappyClients />
+        <Faq />
+        <LetsConnect />
       </main>
+      <Footer />
     </>
   );
 }
