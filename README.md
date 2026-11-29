@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Harziiz · Portfolio
 
-## Getting Started
+Personal portfolio of **Akanbi AbdulAzeez (Harziiz)**, a Lagos-based software engineer working across web (Next.js/React), mobile (React Native), DevOps (AWS) and automation.
 
-First, run the development server:
+**Live:** https://harziiz-codes.vercel.app
+
+![Portfolio preview](public/zeez.webp)
+
+## Stack
+
+- **Next.js 15** (App Router) + **TypeScript**
+- **Tailwind CSS v4**
+- **Framer Motion** for animation, **Lenis** for smooth scrolling
+- Components inspired by [React Bits](https://reactbits.dev) (BlurText, RotatingText, CircularText, SpotlightCard, TiltedCard, ScrollStack)
+- Geist + Great Vibes fonts, self-hosted (no render-blocking CDN requests)
+
+## Features
+
+- Intro preloader that shows once per session
+- Smooth scrolling with gliding anchor links and an active-section navbar highlight
+- Scroll-triggered reveals, parallax hero, sticky stacking cards, count-up stats
+- 3D tilt project cards on desktop, tap-to-open details on mobile
+- Custom cursor on mouse devices only
+- Respects `prefers-reduced-motion`
+- Optimised media: WebP images via `next/image`, ~1.2 MB hero video with an instant poster
+- Open Graph / Twitter cards for nice link previews
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build && pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All text, links, projects, testimonials, stats, FAQs and experience live in **`lib/data.ts`**. Update that file instead of editing components.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  layout.tsx            fonts, metadata, preloader, cursor, smooth scroll
+  page.tsx              section order
+  components/
+    motion/             reusable animation primitives (Reveal, BlurText, SpotlightCard, Magnetic, CountUp, SmoothScroll)
+    ui/                 smaller building blocks (cards, badges, marquee, dialog...)
+    *.tsx               page sections
+lib/data.ts             site content
+public/                 images, video, CV
+```

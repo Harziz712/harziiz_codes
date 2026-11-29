@@ -1,5 +1,3 @@
-@import url('https://cdn.jsdelivr.net/npm/@vercel/fonts@latest/geist/font.css');
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -10,6 +8,9 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-vibes: "Great Vibes", cursive;
+  --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
+  --animate-marquee-reverse: marquee-reverse var(--marquee-duration, 30s) linear infinite;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -122,3 +123,42 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ---------- Motion & polish ---------- */
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-reverse {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* Pause marquees on hover so people can actually read them */
+.marquee:hover > * { animation-play-state: paused; }
+
+/* Lenis smooth scroll recommended styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+section[id], [id="profile"] { scroll-margin-top: 6rem; }
+
+::selection { background: rgba(255, 255, 255, 0.9); color: #000; }
+
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 9999px; }
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Returning visitors (same session) skip the intro, see layout.tsx */
+html.preloaded #preloader { display: none !important; }

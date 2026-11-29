@@ -1,42 +1,72 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { FaXTwitter, FaInstagram, FaGithub, FaLinkedin } from 'react-icons/fa6';
-import { StylishBadge } from './ui/Badge';
+import { FaXTwitter, FaInstagram, FaGithub, FaLinkedin } from "react-icons/fa6";
+import { ArrowUp } from "lucide-react";
+import { useLenis } from "lenis/react";
+import { StylishBadge } from "./ui/Badge";
+import { LINKS, NAV_ITEMS } from "@/lib/data";
+
+const SOCIALS = [
+  { href: LINKS.twitter, label: "X (Twitter)", Icon: FaXTwitter },
+  { href: LINKS.instagram, label: "Instagram", Icon: FaInstagram },
+  { href: LINKS.linkedin, label: "LinkedIn", Icon: FaLinkedin },
+  { href: LINKS.github, label: "GitHub", Icon: FaGithub },
+];
 
 const Footer = () => {
+  const lenis = useLenis();
+  const toTop = () => (lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" }));
+
   return (
-   <footer className="bg-black text-white py-12 px-6">
+    <footer className="bg-black text-white pt-16 pb-10 px-6 overflow-hidden">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-10">
-        {/* Left Section */}
-        <div className="flex  w-full flex-col gap-6">
-          <div className="flex items-center gap-2 text-lg font-medium">
-            <StylishBadge className="border border-gray-700">Harziiz</StylishBadge>
-          </div>
-
-          <div className="grid w-full justify-center grid-cols-2 sm:grid-cols-3 md:flex gap-4 text-sm text-gray-400">
-            <a href="#services">Services</a>
-            <a href="#projects">Projects</a>
-            <a href="#profile">Profile</a>
-            <a href="#testimonials">Testimonials</a>
-            <a href="#contact">Contact</a>
-          </div>
+        <div className="flex flex-col gap-6">
+          <StylishBadge className="self-start">Harziiz</StylishBadge>
+          <nav className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-neutral-400">
+            <a href="#profile" className="hover:text-white transition-colors">Profile</a>
+            {NAV_ITEMS.map((n) => (
+              <a key={n.href} href={n.href} className="hover:text-white transition-colors">
+                {n.label}
+              </a>
+            ))}
+          </nav>
         </div>
 
-        {/* Right Section */}
-        <div className="flex flex-col items-start md:items-end gap-4 text-sm text-gray-400">
-          <div className="flex  justify-center w-full gap-4 text-xl">
-            <a href="https://x.com/harziizdevps" aria-label="Twitter"><FaXTwitter /></a>
-            <a href="https://www.instagram.com/harzzie711/" aria-label="Instagram"><FaInstagram /></a>
-            <a href="https://www.linkedin.com/in/akanbiazeez/" aria-label="LinkedIn"><FaLinkedin /></a>
-            <a href="https://github.com/harziz712" aria-label="GitHub"><FaGithub /></a>
+        <div className="flex flex-col items-start md:items-end gap-4 text-sm text-neutral-400">
+          <div className="flex gap-4 text-xl">
+            {SOCIALS.map(({ href, label, Icon }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="hover:text-white hover:-translate-y-0.5 transition-all"
+              >
+                <Icon />
+              </a>
+            ))}
           </div>
-
-          <div className="flex md:flex-col flex-row sm:flex-wrap gap-20 md:gap-2 mt-4 text-center justify-start md:justify-end text-xs">
-            <p>© 2025 HarziizCodes</p>
-            <p>Made with 💻 by Harziiz</p>
-          </div>
+          <button
+            onClick={toTop}
+            className="group inline-flex items-center gap-2 text-xs text-neutral-400 hover:text-white transition-colors"
+          >
+            Back to top
+            <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
+          </button>
         </div>
+      </div>
+
+      {/* Big wordmark */}
+      <div className="max-w-7xl mx-auto mt-14 select-none" aria-hidden>
+        <p className="text-[22vw] md:text-[16vw] leading-[0.8] font-bold tracking-tighter bg-gradient-to-b from-neutral-700 to-black bg-clip-text text-transparent text-center">
+          Harziiz
+        </p>
+      </div>
+
+      <div className="max-w-7xl mx-auto mt-6 flex flex-col sm:flex-row justify-between gap-2 text-xs text-neutral-500">
+        <p>© {new Date().getFullYear()} HarziizCodes</p>
+        <p>Made with 💻 by Harziiz</p>
       </div>
     </footer>
   );

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect } from "react";
 import {
   motion,
@@ -52,6 +54,7 @@ const CircularText: React.FC<CircularTextProps> = ({
       scale: 1,
       transition: getTransition(spinDuration, start),
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spinDuration, text, onHover, controls]);
 
   const handleHoverStart = () => {
@@ -101,7 +104,7 @@ const CircularText: React.FC<CircularTextProps> = ({
 
   return (
     <motion.div
-    className={`m-0 mx-auto border-2 md:border-0 rounded-full w-[80px] h-[80px] md:w-[200px] md:h-[200px] relative font-black text-white text-center cursor-pointer origin-center ${className}`}
+    className={`m-0 mx-auto rounded-full w-[96px] h-[96px] md:w-[140px] md:h-[140px] relative font-black text-white text-center cursor-pointer origin-center ${className}`}
     style={{ rotate: rotation }}
       initial={{ rotate: 0 }}
       animate={controls}
@@ -118,7 +121,7 @@ const CircularText: React.FC<CircularTextProps> = ({
         return (
           <span
             key={i}
-            className="absolute inline-block inset-0 text-sm md:text-2xl transition-all duration-500 ease-[cubic-bezier(0,0,0,1)]"
+            className="absolute inline-block inset-0 text-xs md:text-lg transition-all duration-500 ease-[cubic-bezier(0,0,0,1)]"
             style={{ transform, WebkitTransform: transform }}
           >
             {letter}

@@ -1,0 +1,258 @@
+// Single source of truth for the site's content.
+// Edit text, links and numbers here instead of hunting through components.
+
+export const LINKS = {
+  whatsapp: "https://wa.me/2348146447551",
+  allProjects: "https://harziiz-me.vercel.app/projects",
+  cv: "/AKANBI_ABDULAZEEZ_KOLAWOLE_CV.pdf",
+  twitter: "https://x.com/harziizdevps",
+  instagram: "https://www.instagram.com/harzzie711/",
+  linkedin: "https://www.linkedin.com/in/akanbiazeez/",
+  github: "https://github.com/harziz712",
+} as const;
+
+export const NAV_ITEMS = [
+  { label: "Services", href: "#services" },
+  { label: "Projects", href: "#projects" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
+export type Project = {
+  title: string;
+  image: string;
+  alt: string;
+  link: string;
+  github: string;
+  stack: string[];
+  description: string;
+};
+
+export const PROJECTS: Project[] = [
+  {
+    title: "Zeez GymHub",
+    image: "/fit.webp",
+    alt: "Zeez GymHub fitness platform homepage",
+    link: "https://zeezgymhub.vercel.app/",
+    github: "https://github.com/Harziz712/fitmode-demo88",
+    stack: ["React", "Tailwind", "Framer Motion"],
+    description:
+      "A fitness platform with curated workout plans, nutrition guidance and programs, built mobile-first with an interactive UI that makes it easy to track goals.",
+  },
+  {
+    title: "Housify",
+    image: "/housify.webp",
+    alt: "Housify real estate listings page",
+    link: "https://housify-cehf.onrender.com/",
+    github: "https://github.com/Harziz712/housify",
+    stack: ["React", "Tailwind"],
+    description:
+      "A real estate showcase where users browse property listings, images and details through a clean, responsive interface.",
+  },
+  {
+    title: "Apple Website Clone",
+    image: "/apple.webp",
+    alt: "Apple iPhone 15 Pro landing page clone",
+    link: "https://apple-website-5rki.onrender.com/",
+    github: "https://github.com/Harziz712/Apple_website",
+    stack: ["React", "GSAP", "Three.js"],
+    description:
+      "A pixel-careful recreation of Apple's iPhone landing page, focused on scroll-driven transitions, typography and performance.",
+  },
+  {
+    title: "HarziizME Portfolio",
+    image: "/zeez.webp",
+    alt: "HarziizME personal portfolio homepage",
+    link: "https://harziiz-me.vercel.app/",
+    github: "https://github.com/Harziz712/HarziizME",
+    stack: ["Next.js", "TypeScript", "Framer Motion"],
+    description:
+      "My previous portfolio: animated, responsive and built to present projects and services with clear calls to action.",
+  },
+];
+
+// TODO(Harziiz): make sure every testimonial below is a real quote from a real
+// client, and swap the initials avatar for their photo (put it in /public and
+// set `avatar`). Fake-looking testimonials hurt more than having none.
+export type Testimonial = {
+  name: string;
+  company: string;
+  rating: number;
+  message: string;
+  avatar?: string;
+};
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    name: "James Gray",
+    company: "Airtime Ease",
+    rating: 5,
+    message:
+      "The designs exceeded our expectations! Every element felt purposeful, creating a seamless and visually stunning brand identity.",
+  },
+  {
+    name: "Jace Darwin",
+    company: "GameHub Inc.",
+    rating: 4.9,
+    message: "Highly collaborative and deeply creative. Our brand is now memorable thanks to the new visuals.",
+  },
+  {
+    name: "dd3vahmad",
+    company: "Acqua",
+    rating: 5,
+    message: "Fantastic execution and intuitive design. Exceeded all performance goals we set.",
+  },
+  {
+    name: "Eiona Smith",
+    company: "OJAA",
+    rating: 4.8,
+    message: "Loved the attention to detail and the storytelling in the visuals. Highly recommended!",
+  },
+];
+
+// Short quotes floating in the hero. TODO(Harziiz): keep only real ones.
+export const HERO_QUOTES = [
+  { text: "Working with him was a game changer!", author: "dd3vahmad" },
+  { text: "We increased our conversions by 200%", author: "Zeezdevps" },
+];
+
+// TODO(Harziiz): only use numbers you can back up.
+export const STATS = [
+  { value: 100, suffix: "+", decimals: 0, label: "Happy Clients" },
+  { value: 30, suffix: "+", decimals: 0, label: "Projects Deployed" },
+  { value: 4.8, suffix: "", decimals: 1, label: "Average Client Rating" },
+];
+
+export const EXPERIENCE = [
+  { role: "Mobile App Developer", company: "Acqua.ng", year: "2024" },
+  { role: "UI/UX Designer", company: "OJAA Digital Marketplace", year: "2024" },
+  { role: "Web Developer", company: "AirtimeEase", year: "2023" },
+  { role: "Freelance Developer", company: "GreenLeaf Co", year: "2021" },
+];
+
+export const SKILLS = [
+  "React Native",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "Python",
+  "AWS & DevOps",
+  "AI Engineering",
+  "Automation (n8n / Zapier / Make)",
+  "UI/UX Design",
+];
+
+export const FAQS = [
+  {
+    question: "What services do you offer?",
+    answer:
+      "Web development (Next.js/React), mobile apps (React Native for Android & iOS), DevOps and cloud setup on AWS, and workflow automation with n8n, Zapier and Make.",
+  },
+  {
+    question: "How do I start working with you?",
+    answer:
+      "Send me a message on WhatsApp or any of my socials. We'll talk through your goals, scope and timeline, then I'll send a proposal.",
+  },
+  {
+    question: "What tools and stack do you use?",
+    answer:
+      "Figma for design; React, Next.js, React Native and TypeScript for building; Node.js and Python on the backend; AWS, Vercel and GitHub Actions for deployment.",
+  },
+  {
+    question: "How long does a project take?",
+    answer:
+      "It depends on scope, but most websites take 1–4 weeks from kickoff to launch. Apps and larger platforms are planned in milestones.",
+  },
+  {
+    question: "Do you provide revisions?",
+    answer: "Yes. Every package includes revision rounds so the final product matches what you need.",
+  },
+  {
+    question: "Can you redesign or rebuild my existing website?",
+    answer: "Absolutely. I can modernise the design, improve performance and SEO, or migrate it to a new stack.",
+  },
+  {
+    question: "What is your pricing structure?",
+    answer: "Pricing depends on project size. I offer fixed packages for common projects and custom quotes for everything else.",
+  },
+];
+
+export const STEPS = [
+  {
+    title: "Let's Get In Touch",
+    description: "Reach out on WhatsApp or socials to talk about your project, goals and ideas.",
+  },
+  {
+    title: "Plan & Design",
+    description: "We lock in scope, then I design screens that fit your brand and your users.",
+  },
+  {
+    title: "Build",
+    description: "I turn the designs into a fast, scalable product, sharing progress as I go.",
+  },
+  {
+    title: "Launch & Support",
+    description: "You get a tested, deployed product, with support after launch.",
+  },
+];
+
+export const COMPARISONS = [
+  {
+    good: "Skilled Professional",
+    goodText: "Years of hands-on experience across web, mobile and cloud, so execution is clean.",
+    bad: "Inexperienced Hire",
+    badText: "Inconsistent results, missed edge cases and overlooked details.",
+  },
+  {
+    good: "Future-Ready Builds",
+    goodText: "Modern, scalable code and design that grows with your business.",
+    bad: "Outdated Concepts",
+    badText: "Stale tech and design that hold your brand back.",
+  },
+  {
+    good: "Client-Centric Collaboration",
+    goodText: "Your vision leads. I work closely with you and keep you in the loop.",
+    bad: "Detached Communication",
+    badText: "Poor feedback loops lead to misaligned outcomes.",
+  },
+  {
+    good: "Timely Delivery",
+    goodText: "Regular progress updates and deliverables on schedule.",
+    bad: "Unreliable Timelines",
+    badText: "Last-minute changes and slipping deadlines compromise quality.",
+  },
+];
+
+export const MARQUEE_TOP = [
+  "Website Design",
+  "Mobile App Development",
+  "UI/UX Design",
+  "Framer Migration",
+  "Webflow Design",
+  "Wix Design",
+  "Squarespace Design",
+  "WordPress Design",
+  "n8n",
+  "Automation",
+  "AI Agents",
+  "Software Engineering",
+  "Web Development",
+];
+
+export const MARQUEE_BOTTOM = [
+  "Optimization",
+  "Custom Code",
+  "SEO",
+  "Brand Management",
+  "Social Media Management",
+  "Landing Pages",
+  "Websites",
+  "3D Models",
+  "3D Animated Websites",
+  "Workflows",
+  "AI",
+  "API Integration",
+  "Supabase Integrations",
+  "Database Management",
+];

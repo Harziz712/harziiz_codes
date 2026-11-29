@@ -1,69 +1,60 @@
-import { motion } from 'framer-motion'
-import React from 'react'
-import  ComparisonCards  from './ComparisonCards'
+"use client";
 
-const ScrollStack = () => {
+import { useRef } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import ComparisonCards from "./ComparisonCards";
+import { COMPARISONS } from "@/lib/data";
+
+/**
+ * Sticky stacking cards (React Bits "ScrollStack" idea, rebuilt with CSS sticky + framer-motion).
+ * Each card pins below the previous one; earlier cards scale down and dim as later ones slide over.
+ * Everything is driven by scroll position, so it stays perfectly in sync with smooth scrolling.
+ */
+function StackItem({
+  index,
+  total,
+  progress,
+  children,
+}: {
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  children: React.ReactNode;
+}) {
+  const start = index / total;
+  const targetScale = 1 - (total - 1 - index) * 0.05;
+  const scale = useTransform(progress, [start, 1], [1, targetScale]);
+  const dim = useTransform(progress, [start, 1], [0, (total - 1 - index) * 0.12]);
 
   return (
- 
- <div  className="relative h-[110vh] md:h-[100vh] bg-black text-white overflow-hidden">
-      <div className=" h-screen sticky flex items-center justify-center">
-        <div className="relative w-full max-w-4xl pt-20 h-full">
-                <motion.div
-      className="mt-12 rounded-2xl  w-f flex flex-col  items-center justify-center gap-3"
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 20 }}
-      transition={{ delay: 0.3, duration: 0.6 }}>
-          <ComparisonCards  
-            leftTitle="Skilled Professional"
-            leftDescription="Gain access to top-tier talent with years of experience, ensuring flawless execution."
-            rightTitle="Amateur Designer"
-            rightDescription="Lack of experience may result in design inconsistencies and overlooked details."
-          />
-          </motion.div>
-
-    <motion.div
-      className="md:mt-12  mt-20 rounded-2xl  w-full    p-4  items-center justify-center gap-3"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.6, duration: 0.6}}>
-          <ComparisonCards
-            leftTitle="Future-Ready Designs"
-            leftDescription="Crafting modern, scalable designs that grow with your business and stay ahead of trends."
-            rightTitle="Outdated Concepts"
-            rightDescription="Stale designs that don't reflect current trends or your evolving brand narrative."
-            />
-    </motion.div>
-     <motion.div
-      className="md:mt-12  mt-24 rounded-2xl  w-full    p-4  items-center justify-center gap-3"
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 40 }}
-      transition={{ delay: 0.9, duration: 0.6 }}>
-          <ComparisonCards
-            leftTitle="Client-Centric Collaboration"
-            leftDescription="Your vision leads the way — I work closely with you to bring ideas to life with precision and creativity."
-            rightTitle="Detached Communication"
-            rightDescription="Lack of collaboration and poor feedback loops can result in misaligned outcomes."
-          />
-    </motion.div>
-       <motion.div
-      className="md:mt-12  mt-28 rounded-2xl  w-full    p-4  items-center justify-center gap-3"
-      initial={{ opacity: 0, y: 100}}
-      whileInView={{ opacity: 1, y: 80 }}
-      transition={{ delay: 1.2, duration: 0.6 }}>
-          <ComparisonCards
-            leftTitle="Timely Project Tracking"
-            leftDescription="Stay informed with regular progress updates and timely deliverables."
-            rightTitle="Unstructured & Unreliable Work"
-            rightDescription="Inconsistent timelines and last-minute changes can compromise quality."
-          />
-</motion.div>
-        </div>
-      </div>
+    <div className="sticky h-[min(48vh,340px)] flex items-start justify-center" style={{ top: `calc(7rem + ${index * 22}px)` }}>
+      <motion.div style={{ scale }} className="relative w-full origin-top will-change-transform">
+        {children}
+        <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 rounded-3xl bg-black" />
+      </motion.div>
     </div>
-  )
+  );
 }
 
-export default ScrollStack 
+const ScrollStack = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
+  return (
+    <div ref={ref} className="relative max-w-4xl mx-auto">
+      {COMPARISONS.map((c, i) => (
+        <StackItem key={c.good} index={i} total={COMPARISONS.length} progress={scrollYProgress}>
+          <ComparisonCards
+            leftTitle={c.good}
+            leftDescription={c.goodText}
+            rightTitle={c.bad}
+            rightDescription={c.badText}
+            index={i}
+          />
+        </StackItem>
+      ))}
+    </div>
+  );
+};
 
+export default ScrollStack;

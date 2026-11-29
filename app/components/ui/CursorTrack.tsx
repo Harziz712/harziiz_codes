@@ -1,160 +1,77 @@
-// // // 'use client'
+"use client";
 
-// // // import React, { useEffect, useState } from 'react'
-// // // import { motion } from 'framer-motion'
+import { useEffect, useState } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
-// // // const CursorBlob = () => {
-// // //   const [position, setPosition] = useState({ x: 0, y: 0 })
-
-// // //   useEffect(() => {
-// // //     const move = (e: MouseEvent) => {
-// // //       setPosition({ x: e.clientX, y: e.clientY })
-// // //     }
-// // //     window.addEventListener('mousemove', move)
-// // //     return () => window.removeEventListener('mousemove', move)
-// // //   }, [])
-
-// // //   return (
-// // //     <motion.div
-// // //       className="fixed top-0 left-0 w-32 h-32 rounded-full bg-purple-500/20 blur-2xl pointer-events-none z-[999]"
-// // //       animate={{
-// // //         x: position.x - 64, // center offset (w/2)
-// // //         y: position.y - 64,
-// // //       }}
-// // //       transition={{
-// // //         type: 'spring',
-// // //         stiffness: 100,
-// // //         damping: 20,
-// // //       }}
-// // //     />
-// // //   )
-// // // }
-
-// // // export default CursorBlob
-
-
-// // 'use client'
-
-// // import { useEffect, useState } from 'react'
-// // import { motion } from 'framer-motion'
-
-// // const CursorLens = () => {
-// //   const [position, setPosition] = useState({ x: 0, y: 0 })
-
-// //   useEffect(() => {
-// //     const handleMouseMove = (e: MouseEvent) => {
-// //       setPosition({ x: e.clientX, y: e.clientY })
-// //     }
-
-// //     window.addEventListener('mousemove', handleMouseMove)
-// //     return () => window.removeEventListener('mousemove', handleMouseMove)
-// //   }, [])
-
-// //   return (
-// //     <motion.div
-// //       className="fixed top-0 left-0 w-24 h-24 rounded-full overflow-hidden border border-white/20 z-[999] pointer-events-none mix-blend-difference"
-// //       animate={{
-// //         x: position.x - 48, // offset by half width (24 tailwind = 96px, so 48)
-// //         y: position.y - 48,
-// //       }}
-// //       transition={{
-// //         type: 'spring',
-// //         stiffness: 100,
-// //         damping: 20,
-// //       }}
-// //     >
-// //       <div
-// //         className="w-screen h-screen scale-150 origin-top-left"
-// //         style={{
-// //           transform: `translate(-${position.x}px, -${position.y}px) scale(1.6)`,
-// //         }}
-// //       >
-// //         <div className="fixed inset-0 bg-[url('/your-background.jpg')] bg-cover" />
-// //       </div>
-// //     </motion.div>
-// //   )
-// // }
-
-// // export default CursorLens
-
-// 'use client';
-
-// import { useEffect, useState } from 'react';
-// import { motion } from 'framer-motion';
-
-// const CursorLens = () => {
-//   const [position, setPosition] = useState({ x: 0, y: 0 });
-
-//   useEffect(() => {
-//     const move = (e: MouseEvent) => {
-//       setPosition({ x: e.clientX, y: e.clientY });
-//     };
-//     window.addEventListener('mousemove', move);
-//     return () => window.removeEventListener('mousemove', move);
-//   }, []);
-
-//   return (
-//     <motion.div
-//       className="fixed w-32 h-32 rounded-full z-[9999] pointer-events-none border-2 border-white/10 backdrop-blur-sm"
-//       animate={{
-//         x: position.x - 64,
-//         y: position.y - 64,
-//       }}
-//       transition={{
-//         type: 'spring',
-//         stiffness: 100,
-//         damping: 20,
-//       }}
-//       style={{
-//         backdropFilter: 'blur(2px) saturate(2)',
-//         WebkitBackdropFilter: 'blur(2px) saturate(2)',
-//       }}
-//     />
-//   );
-// };
-
-// export default CursorLens;
-
-'use client';
-
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
-
+/**
+ * Custom cursor: a crisp dot plus a trailing ring that grows over links/buttons.
+ * - Only mounts on devices with a real mouse (no ghost dot on phones).
+ * - Centred on the pointer, hidden until the first move, and uses
+ *   motion values so it never triggers React re-renders.
+ */
 const CursorTrail = () => {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const [enabled, setEnabled] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [hovering, setHovering] = useState(false);
 
-  const springConfig = { damping: 40, stiffness: 300 };
-  const trailX = useSpring(mouseX, springConfig);
-  const trailY = useSpring(mouseY, springConfig);
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const ringX = useSpring(x, { stiffness: 500, damping: 40, mass: 0.5 });
+  const ringY = useSpring(y, { stiffness: 500, damping: 40, mass: 0.5 });
 
   useEffect(() => {
-    const move = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setEnabled(mq.matches && !reduce.matches);
+    update();
+    mq.addEventListener("change", update);
+    reduce.addEventListener("change", update);
+    return () => {
+      mq.removeEventListener("change", update);
+      reduce.removeEventListener("change", update);
     };
-    window.addEventListener('mousemove', move);
-    return () => window.removeEventListener('mousemove', move);
-  }, [mouseX, mouseY]);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const move = (e: PointerEvent) => {
+      x.set(e.clientX);
+      y.set(e.clientY);
+      setVisible(true);
+      const target = e.target as HTMLElement | null;
+      setHovering(!!target?.closest("a, button, [role='button'], summary, input, textarea"));
+    };
+    const leave = () => setVisible(false);
+    window.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerleave", leave);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", leave);
+    };
+  }, [enabled, x, y]);
+
+  if (!enabled) return null;
 
   return (
     <>
-      {/* Main cursor dot */}
       <motion.div
-        className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full z-[9999] pointer-events-none"
-        style={{
-          x: mouseX,
-          y: mouseY,
-        }}
+        aria-hidden
+        className="fixed top-0 left-0 z-[10000] pointer-events-none rounded-full bg-white mix-blend-difference"
+        style={{ x, y, translateX: "-50%", translateY: "-50%" }}
+        animate={{ width: hovering ? 0 : 8, height: hovering ? 0 : 8, opacity: visible ? 1 : 0 }}
+        transition={{ duration: 0.15 }}
       />
-
-      {/* Trailing glow circle */}
       <motion.div
-        className="fixed top-0 left-0 w-12 h-12 bg-neutral-400 rounded-full z-[9998] pointer-events-none blur-2xl"
-        style={{
-          x: trailX,
-          y: trailY,
+        aria-hidden
+        className="fixed top-0 left-0 z-[9999] pointer-events-none rounded-full border border-white mix-blend-difference"
+        style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
+        animate={{
+          width: hovering ? 56 : 32,
+          height: hovering ? 56 : 32,
+          opacity: visible ? 1 : 0,
+          backgroundColor: hovering ? "rgba(255,255,255,1)" : "rgba(255,255,255,0)",
         }}
+        transition={{ type: "spring", stiffness: 300, damping: 25 }}
       />
     </>
   );
