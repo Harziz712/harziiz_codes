@@ -27,7 +27,7 @@ const ProfileCard = () => {
             <span className="flex items-center justify-center">
               <span className="text-neutral-500">Your</span>
               <RotatingText
-                texts={["Developer", "Designer", "Automation Gee", "Engineer", "DevOps Specialist"]}
+                texts={["Full-Stack Engineer", "Developer", "Automation Gee", "AI Integrator", "Engineer"]}
                 mainClassName="px-2 md:px-3 text-neutral-500 overflow-hidden justify-center rounded-lg"
                 staggerFrom="last"
                 initial={{ y: "100%" }}
@@ -103,14 +103,15 @@ const ProfileCard = () => {
             <SpotlightCard className="h-full bg-neutral-900 border border-neutral-800 p-6 md:p-8 rounded-3xl space-y-8">
               <div className="space-y-4">
                 <p className="text-neutral-300 text-sm md:text-base leading-relaxed">
-                  I&apos;m Akanbi AbdulAzeez, a Frontend Developer and Software Engineer based in Lagos, Nigeria. I
-                  build fast, intuitive and scalable digital products with modern technologies, blending clean UI/UX
-                  with strong engineering to deliver high-quality experiences across web and mobile.
+                  I&apos;m Akanbi AbdulAzeez, a full-stack software engineer based in Lagos, Nigeria, and a Software
+                  Engineering student at FUTA. I&apos;ve built and maintained multi-tenant SaaS platforms in
+                  production (Next.js, Node.js, Prisma, PostgreSQL), from RBAC and tenant data isolation to debugging
+                  live incidents across AWS and Cloudflare.
                 </p>
                 <p className="text-neutral-300 text-sm md:text-base leading-relaxed">
-                  Beyond the frontend, I work with DevOps tools and AI-driven workflows to help products scale: I
-                  integrate cloud services, automate processes and use machine intelligence to build smarter, more
-                  reliable systems.
+                  I also deliver AI and workflow automation for clients worldwide: AI voice receptionists with Retell
+                  AI and Twilio, GoHighLevel CRM systems, and Make.com/n8n automations, while keeping a 100% Job
+                  Success Score on Upwork.
                 </p>
               </div>
 
