@@ -4,6 +4,7 @@ import SectionHeader from "./ui/SectionHeader";
 import CtaButtons from "./ui/CtaButtons";
 import { PortfolioGrid } from "./ui/PortfolioGrid";
 import { Reveal } from "./motion/Reveal";
+import SelectedWork from "./ui/SelectedWork";
 
 const MyProjects = () => (
   <section id="projects" className="bg-black text-white px-4 py-20 md:px-8 lg:px-20 border-b border-b-neutral-800">
@@ -22,6 +23,7 @@ const MyProjects = () => (
         </Reveal>
       </div>
       <PortfolioGrid />
+      <SelectedWork />
     </div>
   </section>
 );

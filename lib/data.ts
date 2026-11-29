@@ -7,7 +7,7 @@ export const LINKS = {
   cv: "/AKANBI_ABDULAZEEZ_KOLAWOLE_CV.pdf",
   twitter: "https://x.com/harziizdevps",
   instagram: "https://www.instagram.com/harzzie711/",
-  linkedin: "https://www.linkedin.com/in/akanbiazeez/",
+  linkedin: "https://www.linkedin.com/in/abdulazeez-akanbi-91328b3a7/",
   github: "https://github.com/harziz712",
 } as const;
 
@@ -118,36 +118,103 @@ export const HERO_QUOTES = [
 
 // TODO(Harziiz): only use numbers you can back up.
 export const STATS = [
-  { value: 100, suffix: "+", decimals: 0, label: "Happy Clients" },
+  { value: 100, suffix: "%", decimals: 0, label: "Upwork Job Success" },
   { value: 30, suffix: "+", decimals: 0, label: "Projects Deployed" },
   { value: 4.8, suffix: "", decimals: 1, label: "Average Client Rating" },
 ];
 
 export const EXPERIENCE = [
-  { role: "Mobile App Developer", company: "Acqua.ng", year: "2024" },
-  { role: "UI/UX Designer", company: "OJAA Digital Marketplace", year: "2024" },
-  { role: "Web Developer", company: "AirtimeEase", year: "2023" },
-  { role: "Freelance Developer", company: "GreenLeaf Co", year: "2021" },
+  { role: "Software Engineer", company: "Uptime CMMS · Multi-tenant SaaS", year: "2025 – 2026" },
+  { role: "Automation & Analytics Support", company: "Workforce Group, Nigeria", year: "2025 – Present" },
+  { role: "Freelance Automation & AI Integration Engineer", company: "Upwork / Fiverr · 100% Job Success", year: "2024 – Present" },
+  { role: "Coding Tutor", company: "CSFirst, Lagos", year: "2022" },
 ];
 
 export const SKILLS = [
-  "React Native",
+  "TypeScript",
   "React",
   "Next.js",
-  "TypeScript",
   "Node.js",
+  "Express",
   "Python",
-  "AWS & DevOps",
-  "AI Engineering",
-  "Automation (n8n / Zapier / Make)",
-  "UI/UX Design",
+  "PostgreSQL",
+  "Prisma",
+  "Redis",
+  "Socket.io",
+  "AWS",
+  "Cloudflare",
+  "OpenAI API",
+  "Retell AI",
+  "Twilio",
+  "n8n",
+  "Make.com",
+  "GoHighLevel",
+  "Playwright",
+];
+
+// Work from the resume that doesn't have a public link/screenshot (client and team projects).
+export const CASE_STUDIES = [
+  {
+    title: "Uptime CMMS",
+    role: "Software Engineer",
+    period: "2025 – 2026",
+    tag: "SaaS",
+    summary:
+      "Multi-tenant maintenance management platform. Joined on the frontend and took over backend work: RBAC permissions, tenant data isolation and production incident fixes across AWS and Cloudflare.",
+    stack: ["Next.js", "Node.js", "Prisma", "PostgreSQL", "AWS"],
+  },
+  {
+    title: "STUR – POS & Inventory",
+    role: "Frontend Engineer",
+    period: "",
+    tag: "Web App",
+    summary:
+      "Built the full frontend for a POS and inventory system: purchase orders, stock movements, a live analytics dashboard and a printable receipt system, wired to a validated Node.js API.",
+    stack: ["React", "TypeScript", "Tailwind", "shadcn/ui"],
+  },
+  {
+    title: "AI Voice Receptionist",
+    role: "Novasite · Freelance",
+    period: "",
+    tag: "AI",
+    summary:
+      "Built and deployed an inbound AI voice receptionist that answers live customer calls in production for a home-services business.",
+    stack: ["Retell AI", "Twilio", "Prompt engineering"],
+  },
+  {
+    title: "GoHighLevel CRM Build",
+    role: "FlowBridge Agency · Freelance",
+    period: "",
+    tag: "Automation",
+    summary:
+      "6-phase CRM build: 22 live pages, 32 custom fields, 2 pipelines, 6 automated workflows, 3 analytics dashboards and A2P 10DLC approval.",
+    stack: ["GoHighLevel", "Workflows", "A2P 10DLC"],
+  },
+  {
+    title: "AcQua – Fish Farm Accounting",
+    role: "Frontend & Dashboard",
+    period: "Oct 2024 – Present",
+    tag: "Web App",
+    summary:
+      "Built the front end and dashboard for a fish farm accounting product, improving data rendering speed by ~20% and engagement by ~30%.",
+    stack: ["React", "Dashboards"],
+  },
+  {
+    title: "Event Registration Automation",
+    role: "US nonprofit · Freelance",
+    period: "",
+    tag: "Automation",
+    summary:
+      "Node.js + Playwright system that schedules timezone-aware registrations across multiple events automatically.",
+    stack: ["Node.js", "Playwright"],
+  },
 ];
 
 export const FAQS = [
   {
     question: "What services do you offer?",
     answer:
-      "Web development (Next.js/React), mobile apps (React Native for Android & iOS), DevOps and cloud setup on AWS, and workflow automation with n8n, Zapier and Make.",
+      "Full-stack web development (Next.js, Node.js, PostgreSQL), SaaS backends with RBAC and multi-tenancy, AI voice agents and chat assistants, CRM builds (GoHighLevel, Zoho) and workflow automation with n8n and Make.com.",
   },
   {
     question: "How do I start working with you?",
@@ -157,7 +224,7 @@ export const FAQS = [
   {
     question: "What tools and stack do you use?",
     answer:
-      "Figma for design; React, Next.js, React Native and TypeScript for building; Node.js and Python on the backend; AWS, Vercel and GitHub Actions for deployment.",
+      "TypeScript, React and Next.js on the frontend; Node.js, Express, Prisma, PostgreSQL and Redis on the backend; AWS, Vercel and Cloudflare for deployment; OpenAI, Retell AI, Twilio, n8n and Make.com for AI and automation.",
   },
   {
     question: "How long does a project take?",

@@ -8,9 +8,9 @@ import Preloader from "./components/ui/Preloader";
 import SmoothScroll from "./components/motion/SmoothScroll";
 
 const SITE_URL = "https://harziiz-codes.vercel.app";
-const TITLE = "Akanbi AbdulAzeez (Harziiz) · Software Engineer: Web, React Native & DevOps";
+const TITLE = "Akanbi AbdulAzeez (Harziiz) · Full-Stack & AI Automation Engineer";
 const DESCRIPTION =
-  "Portfolio of Akanbi AbdulAzeez (Harziiz), a Lagos-based software engineer building fast web apps with Next.js, mobile apps with React Native, and cloud & automation solutions.";
+  "Portfolio of Akanbi AbdulAzeez (Harziiz), a Lagos-based full-stack software engineer building SaaS platforms with Next.js, Node.js and PostgreSQL, plus AI voice agents and workflow automations.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,7 +21,8 @@ export const metadata: Metadata = {
     "Harziiz",
     "Software Engineer Nigeria",
     "Frontend Developer Lagos",
-    "React Native Developer",
+    "Full-Stack Developer",
+    "AI Automation Engineer",
     "Next.js Developer",
     "DevOps",
     "Portfolio",

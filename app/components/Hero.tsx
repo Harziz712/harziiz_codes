@@ -66,7 +66,7 @@ const Hero = () => {
               <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
             </span>
-            Web Developer & Engineer
+            Full-Stack & AI Automation Engineer
           </motion.span>
 
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] flex flex-wrap items-center">
@@ -84,9 +84,9 @@ const Hero = () => {
           </h1>
 
           <motion.p {...fade(0.35)} className="text-neutral-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-            I&apos;m a versatile software engineer specializing in React Native, modern frontend development,
-            DevOps (AWS) and AI-driven solutions, building fast, scalable and intelligent products that help
-            your business grow.
+            I&apos;m a full-stack software engineer building multi-tenant SaaS platforms with Next.js, Node.js and
+            PostgreSQL, and shipping AI voice agents and workflow automations for international clients, with a
+            100% Job Success Score on Upwork.
           </motion.p>
 
           <motion.div {...fade(0.5)}>
