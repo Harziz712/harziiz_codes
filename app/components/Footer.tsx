@@ -3,6 +3,7 @@
 import { FaXTwitter, FaInstagram, FaGithub, FaLinkedin } from "react-icons/fa6";
 import { ArrowUp } from "lucide-react";
 import { useLenis } from "lenis/react";
+import Link from "next/link";
 import { StylishBadge } from "./ui/Badge";
 import { LINKS, NAV_ITEMS } from "@/lib/data";
 
@@ -23,11 +24,12 @@ const Footer = () => {
         <div className="flex flex-col gap-6">
           <StylishBadge className="self-start">Harziiz</StylishBadge>
           <nav className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-neutral-400">
-            <a href="#profile" className="hover:text-white transition-colors">Profile</a>
+            <Link href="/#profile" className="hover:text-white transition-colors">Profile</Link>
+            <Link href="/projects" className="hover:text-white transition-colors">All Projects</Link>
             {NAV_ITEMS.map((n) => (
-              <a key={n.href} href={n.href} className="hover:text-white transition-colors">
+              <Link key={n.href} href={n.href} className="hover:text-white transition-colors">
                 {n.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

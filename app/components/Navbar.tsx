@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, Sparkles } from "lucide-react";
 import { MobileMenu } from "./ui/MobileMenu";
@@ -25,7 +27,7 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
-const SECTION_IDS = ["home", "profile", ...NAV_ITEMS.map((n) => n.href.slice(1))];
+const SECTION_IDS = ["home", "profile", ...NAV_ITEMS.map((n) => n.href.split("#")[1])];
 
 export const Navbar = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -35,7 +37,10 @@ export const Navbar = () => {
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 40));
 
-  const highlight = hovered ?? (active ? `#${active}` : null);
+  const pathname = usePathname();
+  // On /projects, highlight "Projects"; on the homepage, highlight the section in view.
+  const current = pathname?.startsWith("/projects") ? "/#projects" : active ? `/#${active}` : null;
+  const highlight = hovered ?? current;
 
   return (
     <>
@@ -49,13 +54,13 @@ export const Navbar = () => {
             : "top-6 py-3 bg-black/50 border-neutral-800/70 backdrop-blur-md"
         }`}
       >
-        <a href="#home" className="text-white font-semibold text-2xl tracking-tight">
+        <Link href="/#home" className="text-white font-semibold text-2xl tracking-tight">
           Harziiz
-        </a>
+        </Link>
 
         <nav className="hidden md:flex items-center gap-1" onMouseLeave={() => setHovered(null)}>
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               onMouseEnter={() => setHovered(item.href)}
@@ -69,17 +74,17 @@ export const Navbar = () => {
                 />
               )}
               <span className="relative">{item.label}</span>
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <a
-          href="#contact"
+        <Link
+          href="/#contact"
           className="hidden md:inline-flex group rounded-full border border-white text-white px-5 py-2 text-sm items-center gap-2 hover:bg-white hover:text-black transition-colors"
         >
           <Sparkles className="h-4 w-4 transition-transform duration-500 group-hover:rotate-180" />
           Hire me
-        </a>
+        </Link>
 
         <button
           className="md:hidden p-1"

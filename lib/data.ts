@@ -3,7 +3,7 @@
 
 export const LINKS = {
   whatsapp: "https://wa.me/2348146447551",
-  allProjects: "https://harziiz-me.vercel.app/projects",
+  allProjects: "/projects",
   cv: "/AKANBI_ABDULAZEEZ_KOLAWOLE_CV.pdf",
   twitter: "https://x.com/harziizdevps",
   instagram: "https://www.instagram.com/harzzie711/",
@@ -12,10 +12,10 @@ export const LINKS = {
 } as const;
 
 export const NAV_ITEMS = [
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export type Project = {
@@ -195,9 +195,18 @@ export const CASE_STUDIES = [
     role: "Frontend & Dashboard",
     period: "Oct 2024 – Present",
     tag: "Web App",
+    image: "/slideimg3.webp",
     summary:
       "Built the front end and dashboard for a fish farm accounting product, improving data rendering speed by ~20% and engagement by ~30%.",
     stack: ["React", "Dashboards"],
+  },
+  {
+    title: "GameHub – Game Discovery",
+    role: "Design & Frontend",
+    period: "Sept – Nov 2024",
+    tag: "Web App",
+    summary: "Designed and built a responsive landing page and browsing interface for a game-discovery platform.",
+    stack: ["React", "UI Design"],
   },
   {
     title: "Event Registration Automation",
@@ -323,3 +332,35 @@ export const MARQUEE_BOTTOM = [
   "Supabase Integrations",
   "Database Management",
 ];
+
+// ---------- /projects page ----------
+
+export type ProjectEntry = {
+  title: string;
+  category: string;
+  description: string;
+  stack: string[];
+  image?: string;
+  alt?: string;
+  link?: string;
+  github?: string;
+  role?: string;
+  period?: string;
+};
+
+/** Everything on the /projects page: live projects (with screenshots) first, then client & team work. */
+export const ALL_PROJECTS: ProjectEntry[] = [
+  ...PROJECTS.map((p) => ({ ...p, category: "Website" })),
+  ...CASE_STUDIES.map((c) => ({
+    title: c.title,
+    category: c.tag,
+    description: c.summary,
+    stack: c.stack,
+    role: c.role,
+    period: c.period || undefined,
+    image: "image" in c ? (c.image as string) : undefined,
+    alt: "image" in c ? `${c.title} screenshot` : undefined,
+  })),
+];
+
+export const PROJECT_FILTERS = ["All", ...Array.from(new Set(ALL_PROJECTS.map((p) => p.category)))];
