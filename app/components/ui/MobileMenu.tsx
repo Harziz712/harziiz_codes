@@ -4,6 +4,9 @@ import { useEffect } from "react";
 import { X, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { NAV_ITEMS } from "@/lib/data";
+import Link from "next/link";
+
+const MotionLink = motion.create(Link);
 
 type Props = {
   isOpen: boolean;
@@ -54,7 +57,7 @@ export const MobileMenu = ({ isOpen, onClose }: Props) => {
               variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.08 } } }}
             >
               {NAV_ITEMS.map((item) => (
-                <motion.a
+                <MotionLink
                   key={item.href}
                   href={item.href}
                   onClick={onClose}
@@ -62,17 +65,17 @@ export const MobileMenu = ({ isOpen, onClose }: Props) => {
                   className="py-3 text-2xl font-medium text-white border-b border-neutral-900"
                 >
                   {item.label}
-                </motion.a>
+                </MotionLink>
               ))}
 
-              <motion.a
-                href="#contact"
+              <MotionLink
+                href="/#contact"
                 onClick={onClose}
                 variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
                 className="mt-8 w-full rounded-full bg-white text-black py-3 flex items-center justify-center gap-2 font-medium"
               >
                 <Sparkles className="h-4 w-4" /> Hire me now
-              </motion.a>
+              </MotionLink>
             </motion.nav>
           </motion.div>
         </>
