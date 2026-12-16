@@ -34,7 +34,7 @@ function ProjectTile({ project }: { project: ProjectEntry }) {
             alt={project.alt ?? project.title}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+            className={`object-cover ${project.imagePosition ?? "object-top"} transition-transform duration-700 ease-out group-hover:scale-[1.05]`}
           />
         ) : (
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#2a2a2a,#0a0a0a_70%)] flex items-center justify-center">
