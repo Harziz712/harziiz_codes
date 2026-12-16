@@ -26,15 +26,28 @@ export type Project = {
   github: string;
   stack: string[];
   description: string;
+  /** Which part of the screenshot to keep when a card crops it. Defaults to "object-top". */
+  imagePosition?: string;
 };
 
 export const PROJECTS: Project[] = [
+  {
+    title: "Jiggy Thrills",
+    image: "/jiggy.webp",
+    imagePosition: "object-left-top", // the site's title sits on the left edge
+    alt: "Jiggy Thrills party games homepage with 3D floating game pieces",
+    link: "https://jiggy-thrills.vercel.app/",
+    github: "https://github.com/Harziz712/jiggy-thrills",
+    stack: ["Next.js", "TypeScript", "Three.js", "Supabase"],
+    description:
+      "Ten Naija party games in one app, including Ludo, Ayo, Whot-style cards and trivia. Play the bot, pass one phone around, or share a room link so friends join live from their own phones.",
+  },
   {
     title: "Zeez GymHub",
     image: "/fit.webp",
     alt: "Zeez GymHub fitness platform homepage",
     link: "https://zeezgymhub.vercel.app/",
-    github: "https://github.com/Harziz712/fitmode-demo88",
+    github: "https://github.com/Harziz712/fitmode-demo",
     stack: ["React", "Tailwind", "Framer Motion"],
     description:
       "A fitness platform with curated workout plans, nutrition guidance and programs, built mobile-first with an interactive UI that makes it easy to track goals.",
@@ -346,6 +359,7 @@ export type ProjectEntry = {
   github?: string;
   role?: string;
   period?: string;
+  imagePosition?: string;
 };
 
 /** Everything on the /projects page: live projects (with screenshots) first, then client & team work. */

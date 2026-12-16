@@ -59,7 +59,7 @@ export function ProjectCard({ project, className = "", priority = false }: { pro
       fill
       priority={priority}
       sizes="(min-width: 768px) 45vw, 100vw"
-      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+      className={`object-cover ${project.imagePosition ?? "object-top"} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
     />
   );
 
