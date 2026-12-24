@@ -17,14 +17,16 @@ const LinkButtons = ({ project }: { project: Project }) => (
     >
       <Github size={16} /> Code
     </a>
-    <a
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="px-4 py-2 bg-neutral-800 border border-neutral-600 text-white rounded-full text-sm font-medium inline-flex items-center gap-2 hover:bg-neutral-700 transition-colors"
-    >
-      <Globe size={16} /> Live site
-    </a>
+    {project.link && (
+      <a
+        href={project.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="px-4 py-2 bg-neutral-800 border border-neutral-600 text-white rounded-full text-sm font-medium inline-flex items-center gap-2 hover:bg-neutral-700 transition-colors"
+      >
+        <Globe size={16} /> Live site
+      </a>
+    )}
   </div>
 );
 

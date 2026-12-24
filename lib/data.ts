@@ -22,15 +22,39 @@ export type Project = {
   title: string;
   image: string;
   alt: string;
-  link: string;
+  /** Live demo URL. Leave out if the project isn't deployed; only the Code button shows. */
+  link?: string;
   github: string;
   stack: string[];
   description: string;
+  /** Filter tab on /projects. Defaults to "Website". */
+  category?: string;
   /** Which part of the screenshot to keep when a card crops it. Defaults to "object-top". */
   imagePosition?: string;
 };
 
 export const PROJECTS: Project[] = [
+  {
+    title: "CaptionCrafter AI",
+    image: "/captioncrafter.webp",
+    imagePosition: "object-left-top",
+    alt: "CaptionCrafter writing an Instagram caption with the first visible line highlighted",
+    github: "https://github.com/Harziz712/CaptionCrafter_Ai",
+    category: "AI",
+    stack: ["React 19", "TypeScript", "Vite", "Gemini", "Tailwind"],
+    description:
+      "Describe a post and get three captions with different openings. A highlighter shows what followers see before \"more\" across 10 platforms, with one-tap rewrites and 10 languages including Pidgin, Yoruba, Hausa and Igbo. The API key stays on the server.",
+  },
+  {
+    title: "TWIF – The Way It Fits",
+    image: "/twif.webp",
+    imagePosition: "object-center",
+    alt: "TWIF concept: the headline 'The way it fits' stretched above a tailor's tape set to 46 inches",
+    github: "https://github.com/Harziz712/twif",
+    stack: ["Next.js 15", "React 19", "TypeScript", "Tailwind", "Vitest"],
+    description:
+      "Unofficial concept shop for Nigerian menswear where the size guide is the headline: drag the tape to your chest size and the letters stretch to match. Remembers your measurements, picks your size, and runs a demo checkout.",
+  },
   {
     title: "Jiggy Thrills",
     image: "/jiggy.webp",
@@ -364,7 +388,7 @@ export type ProjectEntry = {
 
 /** Everything on the /projects page: live projects (with screenshots) first, then client & team work. */
 export const ALL_PROJECTS: ProjectEntry[] = [
-  ...PROJECTS.map((p) => ({ ...p, category: "Website" })),
+  ...PROJECTS.map((p) => ({ ...p, category: p.category ?? "Website" })),
   ...CASE_STUDIES.map((c) => ({
     title: c.title,
     category: c.tag,
